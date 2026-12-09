@@ -208,7 +208,7 @@ form .pill:hover{background:var(--clay);color:var(--paper)}
 .foot{background:var(--night);color:#8f877d;padding:0 var(--g) 36px}
 .foot-inner{max-width:1360px;margin:0 auto;border-top:1px solid #2a2826;padding-top:40px;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
 .foot .logo{width:120px;height:76px;color:var(--paper)}
-.foot nav{display:flex;gap:1.8rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.foot nav{display:flex;flex-wrap:wrap;gap:.9rem 1.8rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
 .foot nav a:hover{color:var(--paper)}
 .foot small{font-size:.75rem}
 
@@ -243,11 +243,21 @@ form .pill:hover{background:var(--clay);color:var(--paper)}
   .steps{grid-template-columns:1fr}
 }
 @media (max-width:760px){
-  .menu-btn{display:block}
-  .top nav{position:fixed;inset:0;background:var(--paper);flex-direction:column;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s}
-  .top nav a{font-size:1rem}
-  .open .top nav{opacity:1;pointer-events:auto}
-  .menu-btn{position:relative;z-index:2}
+  .menu-btn{display:block;position:relative;z-index:2;padding:10px 0}
+  /* blur on a pseudo-layer so the fixed menu is not trapped inside the bar */
+  .top.solid{backdrop-filter:none;background:transparent}
+  .top::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(246,242,236,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);opacity:0;transition:opacity .5s}
+  .top.solid::before{opacity:1}
+  .top > a{position:relative;z-index:2}
+  .top nav{position:fixed;inset:0;height:100vh;height:100dvh;width:100%;margin:0;padding:96px var(--g) 48px;border-radius:0;background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;overflow-y:auto}
+  .top.solid nav{background:var(--paper)}
+  .top nav a{font-family:"Fraunces",Georgia,serif;font-size:2rem;font-weight:300;letter-spacing:-.01em;text-transform:none;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s var(--ease),color .3s}
+  .top nav a.pill{font-family:"Manrope",system-ui,sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--paper);margin-top:1rem;padding:1rem 1.6rem}
+  .open .top nav{opacity:1;visibility:visible;transition:opacity .4s,visibility 0s}
+  .open .top nav a{opacity:1;transform:none}
+  .open .top nav a:nth-child(2){transition-delay:.04s}.open .top nav a:nth-child(3){transition-delay:.08s}.open .top nav a:nth-child(4){transition-delay:.12s}.open .top nav a:nth-child(5){transition-delay:.16s}.open .top nav a:nth-child(6){transition-delay:.2s}
+  .open .top .logo{opacity:1;transform:none}
+  .open{overflow:hidden}
   .s-row{grid-template-columns:64px 1fr auto;gap:1rem}
   .s-row .thumb{display:block;width:64px;height:96px;object-fit:cover;border-radius:3px}
   .s-row .go{opacity:1;transform:none}
@@ -519,8 +529,11 @@ const CONTACT_EMAIL = "kevingagsch@me.com";
 const bar=document.getElementById('top');
 const onS=()=>bar.classList.toggle('solid',scrollY>innerHeight*.5||innerWidth<=980);
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
-document.getElementById('menuBtn').onclick=()=>document.body.classList.toggle('open');
-document.querySelectorAll('.top nav a').forEach(a=>a.onclick=()=>document.body.classList.remove('open'));
+const menuBtn=document.getElementById('menuBtn');
+function setMenu(o){document.body.classList.toggle('open',o);menuBtn.textContent=o?'Close':'Menu';menuBtn.setAttribute('aria-expanded',o)}
+menuBtn.onclick=()=>setMenu(!document.body.classList.contains('open'));
+document.querySelectorAll('.top nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 // Reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
