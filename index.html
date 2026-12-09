@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Gagsch Photography</title>
+<meta name="description" content="Portrait, family, dance, maternity and First Communion photography in Cork, Ireland. Relaxed, natural sessions since 2014.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ec;
+  --paper-2:#ede6dc;
+  --ink:#1a1a1a;
+  --ink-soft:#4a4744;
+  --muted:#8a837a;
+  --line:#d9d0c3;
+  --clay:#a8876a;
+  --night:#121212;
+  --serif:"Fraunces", Georgia, serif;
+  --sans:"Manrope", system-ui, sans-serif;
+  --g:clamp(16px,4.5vw,64px);
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--clay);color:#fff}
+
+/* Logo recoloured via mask so the original PNG works on any background */
+.logo{display:block;background:currentColor;-webkit-mask:url(images/logo.png) center/contain no-repeat;mask:url(images/logo.png) center/contain no-repeat}
+
+.label{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--clay)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+h2{font-size:clamp(2.4rem,5.4vw,4.8rem)}
+em{font-style:italic;color:var(--clay)}
+
+.link{display:inline-flex;align-items:center;gap:.9rem;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;padding-bottom:6px;border-bottom:1px solid currentColor;transition:gap .4s var(--ease),color .3s}
+.link:hover{gap:1.4rem;color:var(--clay)}
+.pill{display:inline-flex;align-items:center;gap:.8rem;background:var(--ink);color:var(--paper);padding:1.1rem 1.9rem;border-radius:100px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:background .4s,transform .4s var(--ease)}
+.pill:hover{background:var(--clay);transform:translateY(-2px)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--clay);transition:background .4s}
+.pill:hover .dot{background:var(--paper)}
+
+/* ---------- TOP BAR ---------- */
+.top{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px var(--g);transition:background .5s,box-shadow .5s,padding .5s}
+.top.solid{background:rgba(246,242,236,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding-top:10px;padding-bottom:10px}
+.top .logo{width:84px;height:56px;color:var(--ink);opacity:0;transform:translateY(-6px);transition:opacity .5s,transform .5s}
+.top.solid .logo{opacity:1;transform:none}
+.top nav{display:flex;gap:2.2rem;align-items:center;background:rgba(246,242,236,.94);backdrop-filter:blur(10px);padding:6px 6px 6px 28px;border-radius:100px;transition:background .5s}
+.top.solid nav{background:transparent;backdrop-filter:none}
+.top nav a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--ink-soft);transition:color .3s}
+.top nav a:hover{color:var(--ink)}
+.top nav .pill{color:var(--paper);padding:.8rem 1.4rem}
+.menu-btn{display:none;background:none;border:0;font:inherit;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;cursor:pointer;color:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--paper)}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:110px var(--g) 48px}
+.hero-logo{width:min(380px,70%);aspect-ratio:1.6;color:var(--ink);margin-left:-3%}
+.hero h1{font-size:clamp(2.6rem,5vw,4.6rem);max-width:11ch;margin-top:1.6rem}
+.hero p{max-width:40ch;color:var(--ink-soft);margin-top:1.4rem;font-size:1.05rem}
+.hero-cta{display:flex;align-items:center;gap:2rem;margin-top:2.4rem;flex-wrap:wrap}
+.stats{display:flex;gap:2.5rem;margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:1.6rem;color:var(--ink);line-height:1.1}
+
+.hero-right{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:0 12px;height:100svh;min-height:640px;background:var(--paper-2)}
+.col{display:flex;flex-direction:column;gap:12px;animation:up 60s linear infinite}
+.col:nth-child(2){animation-name:down;animation-duration:70s}
+.col:nth-child(3){animation-duration:80s}
+.col img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px}
+.col img.land{aspect-ratio:4/5}
+.hero-right:hover .col{animation-play-state:paused}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.hero-right::before,.hero-right::after{content:"";position:absolute;left:0;right:0;height:120px;z-index:2;pointer-events:none}
+.hero-right::before{top:0;background:linear-gradient(var(--paper-2),transparent)}
+.hero-right::after{bottom:0;background:linear-gradient(transparent,var(--paper-2))}
+
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:clamp(88px,12vw,170px) var(--g)}
+.wrap{max-width:1360px;margin:0 auto}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:clamp(48px,6vw,88px)}
+.head .label{margin-bottom:1.4rem;display:block}
+.head p{color:var(--ink-soft);max-width:42ch;justify-self:end}
+
+/* ---------- SESSIONS ---------- */
+.s-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start;max-width:1180px}
+.s-preview{position:sticky;top:110px;aspect-ratio:2/3;max-height:calc(100vh - 150px);border-radius:4px;overflow:hidden;background:var(--paper-2)}
+.s-preview img{width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform 1.2s var(--ease)}
+.s-preview img.fade{opacity:0;transform:scale(1.03)}
+.s-side .label{display:block;margin-bottom:1.4rem}
+.s-intro{color:var(--ink-soft);max-width:44ch;margin:1.4rem 0 clamp(32px,4vw,56px)}
+.s-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.4rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+.s-row:last-child{border-bottom:1px solid var(--line)}
+.s-row h3{font-size:clamp(1.9rem,3vw,2.8rem);transition:transform .6s var(--ease),color .4s}
+.s-row .desc{display:block;color:var(--ink-soft);font-size:.92rem;margin-top:.35rem}
+.s-row .go{font-size:1.2rem;color:var(--clay);opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .5s var(--ease)}
+.s-row .thumb{display:none}
+.sessions:hover .s-row h3{color:#b9b1a6}
+.sessions .s-row:hover h3,.sessions .s-row.active h3{color:var(--ink);transform:translateX(10px)}
+.sessions .s-row:hover .go,.sessions .s-row.active .go{opacity:1;transform:none}
+
+/* ---------- WORK (horizontal) ---------- */
+.work{background:var(--night);color:var(--paper);padding-left:0;padding-right:0}
+.work .head{padding:0 var(--g)}
+.work .head p{color:#bdb5aa}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--g) 28px;scrollbar-width:thin;scrollbar-color:var(--clay) transparent;cursor:grab}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail .fig{flex:0 0 auto;scroll-snap-align:start;position:relative}
+.rail img{height:clamp(340px,62vh,620px);width:auto;object-fit:cover;border-radius:3px;user-select:none;-webkit-user-drag:none}
+.rail figcaption{display:block;margin-top:14px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#9d958a;display:flex;justify-content:space-between}
+.rail-hint{padding:0 var(--g);margin-top:22px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#7d766d}
+
+
+/* ---------- GENERATIONS ---------- */
+.gen{background:#0d0d0d;color:var(--paper)}
+.gen-head{text-align:center;max-width:720px;margin:0 auto clamp(48px,6vw,88px)}
+.gen-head .label{display:block;margin-bottom:1.2rem}
+.gen-head h2{font-size:clamp(3.4rem,9vw,8rem)}
+.gen-head p{color:#bdb5aa;margin-top:1.6rem;font-size:1.05rem}
+.gen-imgs{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(12px,2vw,28px);align-items:start}
+.gen-imgs figure:nth-child(2){margin-top:clamp(40px,8vw,120px)}
+.gen-imgs img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.gen-points{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(56px,7vw,96px)}
+.gen-points div{border-top:1px solid #2e2b28;padding-top:1.6rem}
+.gen-points b{font-family:var(--serif);font-weight:300;font-style:italic;color:var(--clay)}
+.gen-points h3{font-size:clamp(1.5rem,2.2vw,2rem);margin:.5rem 0 .6rem}
+.gen-points p{color:#9d958a}
+.gen-cta{text-align:center;margin-top:clamp(48px,6vw,80px)}
+.pill.light{background:var(--paper);color:var(--ink)}
+.pill.light:hover{background:var(--clay);color:var(--paper)}
+
+
+/* ---------- END OF YEAR SHOWS ---------- */
+.eoy{background:var(--paper-2)}
+.eoy-grid{display:block}
+.eoy-text{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.eoy-text h2{margin-top:1.4rem}
+.eoy-text > div:last-child{justify-self:end;max-width:42ch}
+.eoy-text .label{display:block}
+.eoy-text p{color:var(--ink-soft);margin-bottom:1.8rem}
+.eoy-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.show-card .img{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:3/2;background:var(--paper)}
+.show-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.show-card:hover img{transform:scale(1.05)}
+.show-card .lock{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(18,18,18,.55);backdrop-filter:blur(6px);display:grid;place-items:center}
+.show-card .lock svg{width:13px;height:13px;stroke:#fff}
+.show-card time{display:block;margin-top:.9rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.show-card h3{font-size:clamp(1.2rem,1.6vw,1.5rem);margin-top:.2rem;line-height:1.2}
+
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.about-img{position:relative}
+.about-img img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;border-radius:3px}
+.about-img .small{position:absolute;width:44%;right:-12%;bottom:-8%;aspect-ratio:1;border:10px solid var(--paper);border-radius:3px}
+.about h2{margin:1.4rem 0 1.6rem}
+.about p{color:var(--ink-soft);max-width:48ch;margin-bottom:1.1rem;font-size:1.04rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;margin-top:2.6rem;border-top:1px solid var(--line)}
+.facts div{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){padding-right:1.4rem}
+.facts small{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.facts span{font-family:var(--serif);font-size:1.3rem}
+
+/* ---------- QUOTES ---------- */
+.quotes{background:var(--paper-2)}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+.q{background:var(--paper);padding:clamp(32px,4vw,56px);border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;gap:2.4rem}
+.q blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.4}
+.q blockquote::before{content:"“";display:block;font-size:4rem;line-height:.6;color:var(--clay);margin-bottom:.8rem}
+.q footer{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.q footer span:last-child{color:var(--clay);letter-spacing:.3em}
+
+/* ---------- STEPS ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.step{padding:2.4rem 0 0;border-top:1px solid var(--ink)}
+.step b{font-family:var(--serif);font-weight:300;font-style:italic;font-size:1rem;color:var(--clay)}
+.step h3{font-size:clamp(1.6rem,2.4vw,2.2rem);margin:.6rem 0 .8rem}
+.step p{color:var(--ink-soft)}
+
+/* ---------- CONTACT ---------- */
+.contact{background:var(--night);color:var(--paper)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
+.contact h2{margin:1.4rem 0 1.6rem}
+.contact .intro{color:#bdb5aa;max-width:44ch}
+.c-info{margin-top:3rem;display:grid;gap:1.4rem}
+.c-info small{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#7d766d}
+.c-info a,.c-info span{font-family:var(--serif);font-size:1.35rem}
+.c-info a:hover{color:var(--clay)}
+form{display:grid;gap:1.6rem;align-content:start}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.field{display:grid;gap:.4rem}
+.field label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#9d958a}
+.field input,.field select,.field textarea{background:transparent;border:0;border-bottom:1px solid #3d3a37;color:var(--paper);font:inherit;font-size:1.05rem;padding:.6rem 0;outline:none;transition:border-color .3s;border-radius:0;-webkit-appearance:none;appearance:none}
+.field select{cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a8876a'/%3E%3C/svg%3E") right center no-repeat;padding-right:24px}
+.field select option{color:var(--ink)}
+.field textarea{resize:vertical;min-height:120px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--clay)}
+form .pill{background:var(--paper);color:var(--ink);justify-self:start;border:0;cursor:pointer;font-family:var(--sans)}
+form .pill:hover{background:var(--clay);color:var(--paper)}
+
+/* ---------- FOOTER ---------- */
+.foot{background:var(--night);color:#8f877d;padding:0 var(--g) 36px}
+.foot-inner{max-width:1360px;margin:0 auto;border-top:1px solid #2a2826;padding-top:40px;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.foot .logo{width:120px;height:76px;color:var(--paper)}
+.foot nav{display:flex;gap:1.8rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.foot nav a:hover{color:var(--paper)}
+.foot small{font-size:.75rem}
+
+/* ---------- REVEAL ---------- */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding-top:96px;min-height:auto}
+  .hero-right{height:auto;min-height:0;display:flex;gap:10px;padding:0;overflow:hidden}
+  .hero-right .col{flex-direction:row;animation:slide 50s linear infinite;flex:none}
+  .hero-right .col:nth-child(n+2){display:none}
+  .hero-right .col img{width:180px;flex:none}
+  .hero-right::before,.hero-right::after{display:none}
+  .top .logo{opacity:1;transform:none}
+  .head{grid-template-columns:1fr}
+  .s-layout{grid-template-columns:1fr}
+  .s-preview{display:none}
+  .head p{justify-self:start}
+  .about{grid-template-columns:1fr}
+  .about-img .small{right:-4%}
+  .q-grid,.c-grid{grid-template-columns:1fr}
+  .gen-imgs{grid-template-columns:1fr}
+  .gen-imgs figure:nth-child(2){margin-top:0}
+  .gen-points{grid-template-columns:1fr}
+  .eoy-text{grid-template-columns:1fr}
+  .eoy-text > div:last-child{justify-self:start}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  .top nav{position:fixed;inset:0;background:var(--paper);flex-direction:column;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s}
+  .top nav a{font-size:1rem}
+  .open .top nav{opacity:1;pointer-events:auto}
+  .menu-btn{position:relative;z-index:2}
+  .s-row{grid-template-columns:64px 1fr auto;gap:1rem}
+  .s-row .thumb{display:block;width:64px;height:96px;object-fit:cover;border-radius:3px}
+  .s-row .go{opacity:1;transform:none}
+  .s-row h3{font-size:1.9rem}
+  .f-row{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .eoy-cards{grid-template-columns:repeat(3,85%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--g)*-1);padding-right:var(--g)}
+  .show-card{scroll-snap-align:start}
+  .stats{gap:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a href="#" aria-label="Kevin Gagsch Photography, back to top"><span class="logo"></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">Menu</button>
+  <nav>
+    <a href="#sessions">Sessions</a>
+    <a href="#generations">Generations</a>
+    <a href="#about">About</a>
+    <a href="end-of-year-shows/index.html">End of Year Shows</a>
+    <a href="#kind-words">Kind words</a>
+    <a href="#contact" class="pill"><span class="dot"></span>Book a session</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <div>
+      <span class="logo hero-logo" role="img" aria-label="Kevin Gagsch"></span>
+      <span class="label">Portrait photography · Cork, Ireland</span>
+      <h1>The people you love, <em>exactly</em> as they are.</h1>
+      <p>Relaxed, natural sessions for families, dancers, mums-to-be and the milestones you'll want to hold onto forever.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="pill"><span class="dot"></span>Book your session</a>
+        <a href="#work" class="link">See the work →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right" aria-hidden="true">
+    <div class="col">
+      <img src="images/generations.jpg" class="land" alt="" style="object-position:70% center">
+      <img src="images/dsc04370.jpg" alt="">
+      <img src="images/dsc01550.jpg" class="land" alt="">
+      <img src="images/dsc02509.jpg" alt="">
+      <img src="images/generations.jpg" class="land" alt="" style="object-position:70% center">
+      <img src="images/dsc04370.jpg" alt="">
+      <img src="images/dsc01550.jpg" class="land" alt="">
+      <img src="images/dsc02509.jpg" alt="">
+    </div>
+    <div class="col">
+      <img src="images/dsc00451.jpg" alt="">
+      <img src="images/dsc09180.jpg" class="land" alt="">
+      <img src="images/dsc04563.jpg" alt="">
+      <img src="images/dsc06973.jpg" class="land" alt="" style="object-position:35% center">
+      <img src="images/dsc00451.jpg" alt="">
+      <img src="images/dsc09180.jpg" class="land" alt="">
+      <img src="images/dsc04563.jpg" alt="">
+      <img src="images/dsc06973.jpg" class="land" alt="" style="object-position:35% center">
+    </div>
+    <div class="col">
+      <img src="images/dsc04282.jpg" class="land" alt="">
+      <img src="images/dsc02509.jpg" alt="">
+      <img src="images/generations.jpg" class="land" alt="" style="object-position:20% center">
+      <img src="images/dsc04370.jpg" alt="">
+      <img src="images/dsc04282.jpg" class="land" alt="">
+      <img src="images/dsc02509.jpg" alt="">
+      <img src="images/generations.jpg" class="land" alt="" style="object-position:20% center">
+      <img src="images/dsc04370.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+
+<!-- SESSIONS -->
+<section id="sessions">
+  <div class="wrap s-layout">
+    <div class="s-preview rv" aria-hidden="true">
+      <img id="sPrev" src="images/dsc02509.jpg" alt="">
+    </div>
+    <div class="s-side">
+      <div class="rv">
+        <h2>Sessions shaped around <em>your story.</em></h2>
+        <p class="s-intro">Every session is shaped around you: your story, your style and the people who matter most. Pick a session to see the full portfolio.</p>
+      </div>
+      <div class="sessions" id="sessionList">
+        <a href="portraits.html" class="s-row rv" data-img="images/dsc02509.jpg">
+          <img class="thumb" src="images/dsc02509.jpg" alt="" loading="lazy">
+          <div><h3>Portraits</h3><span class="desc">Individuals, couples and families, styled your way.</span></div><span class="go">→</span>
+        </a>
+        <a href="dance.html" class="s-row rv" data-img="images/dsc04370.jpg">
+          <img class="thumb" src="images/dsc04370.jpg" alt="" loading="lazy">
+          <div><h3>Dance</h3><span class="desc">Strength, grace and movement, perfectly timed.</span></div><span class="go">→</span>
+        </a>
+        <a href="maternity.html" class="s-row rv" data-img="images/dsc00451.jpg">
+          <img class="thumb" src="images/dsc00451.jpg" alt="" loading="lazy">
+          <div><h3>Maternity</h3><span class="desc">A gentle, joyful celebration of the little one on the way.</span></div><span class="go">→</span>
+        </a>
+        <a href="first-communion.html" class="s-row rv" data-img="images/dsc04563.jpg">
+          <img class="thumb" src="images/dsc04563.jpg" alt="" loading="lazy">
+          <div><h3>First Communion</h3><span class="desc">Portraits of a day your family will treasure for years.</span></div><span class="go">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GENERATIONS -->
+<section class="gen" id="generations">
+  <div class="wrap">
+    <div class="gen-head rv">
+      <span class="label">Signature session</span>
+      <h2><em>Generations</em></h2>
+      <p>Children, parents, grandparents: the whole family lined up in profile and lit against black. One striking frame that shows where everyone comes from, and becomes the picture on the wall for years to come.</p>
+    </div>
+    <div class="gen-imgs">
+      <figure class="rv"><img src="images/generations.jpg" alt="Generations portrait: two daughters, mother and father in profile, black and white" loading="lazy"></figure>
+      <figure class="rv d2"><img src="images/generations-2.jpg" alt="Generations portrait: two little girls, mother and father in profile, black and white" loading="lazy"></figure>
+    </div>
+    <div class="gen-points">
+      <div class="rv"><h3>Everyone in one frame</h3><p>From the littlest ones to the grandparents, the whole family comes together in a single portrait.</p></div>
+      <div class="rv d1"><h3>Timeless black &amp; white</h3><p>Classic, dramatic studio lighting that never goes out of style.</p></div>
+      <div class="rv d2"><h3>Made for your wall</h3><p>A portrait designed to be printed big, gifted and handed down.</p></div>
+    </div>
+    <div class="gen-cta rv"><a href="#contact" data-session="Generations / family" class="pill light"><span class="dot"></span>Book a Generations session</a></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div class="about-img rv">
+      <img src="images/dsc04062.jpg" alt="Kevin Gagsch with his wife" loading="lazy">
+      <img src="images/dsc00256.jpg" class="small" alt="Kevin in New York" loading="lazy" style="object-position:75% center">
+    </div>
+    <div class="rv d1">
+      <span class="label">Hello, I'm Kevin</span>
+      <h2>Photographer, husband &amp; <em>proud dad.</em></h2>
+      <p>I founded Kevin Gagsch Photography back in 2014 and have been lucky enough to turn my passion into a career ever since. Based in beautiful Cork, I focus on images that feel real, personal and full of life.</p>
+      <p>Whether it's a quiet moment or a big celebration, I keep sessions easy-going and fun. As a dad of two daughters, I know that's when everyone relaxes and the best photographs happen.</p>
+      <div class="stats">
+        <div><b>2014</b>Shooting since</div>
+        <div><b>Studio</b>&amp; outdoors</div>
+        <div><b>Cork</b>Ireland</div>
+      </div>
+      <div class="facts">
+        <div><small>Go-to camera</small><span>Sony A7III</span></div>
+        <div><small>Favourite place to shoot</small><span>Outdoors</span></div>
+        <div><small>Obsessed with</small><span>Tech &amp; gadgets</span></div>
+        <div><small>Dream trip</small><span>Cuba</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- END OF YEAR SHOWS -->
+<section class="eoy" id="shows">
+  <div class="wrap eoy-grid">
+    <div class="eoy-text rv">
+      <div><span class="label">For dancers &amp; families</span><h2>End of Year <em>Shows</em></h2></div>
+      <div><p>All the magic from the stage. Find your school or club and open your private gallery with the password you received.</p>
+      <a href="end-of-year-shows/index.html" class="pill"><span class="dot"></span>All shows &amp; galleries</a></div>
+    </div>
+    <div class="eoy-cards">
+        <a class="show-card rv" href="https://kevingagschphotography.pixieset.com/cobhgymnastics">
+          <div class="img"><img src="images/shows/01.jpg" alt="Cobh Gymnastics" loading="lazy"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+          <time>4th July 2026</time><h3>Cobh Gymnastics</h3>
+        </a>
+        <a class="show-card rv d1" href="https://kevingagschphotography.pixieset.com/connollydancestudio-1">
+          <div class="img"><img src="images/shows/02.jpg" alt="Connolly Dance Studio" loading="lazy"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+          <time>13th June 2026</time><h3>Connolly Dance Studio</h3>
+        </a>
+        <a class="show-card rv d2" href="https://kevingagschphotography.pixieset.com/billiejeanrhythmdancecompany">
+          <div class="img"><img src="images/shows/03.jpg" alt="Billie-Jean Rhythm Dance Company" loading="lazy"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+          <time>11th June 2026</time><h3>Billie-Jean Rhythm Dance Company</h3>
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="head wrap">
+    <div class="rv"><span class="label">Selected work</span><h2>Real moments, <em>beautifully</em> kept.</h2></div>
+    <p class="rv d1">A few favourites from recent sessions, from quiet garden portraits to colour-drenched studio shots.</p>
+  </div>
+  <div class="rail" id="rail">
+    <figure class="fig"><img src="images/generations.jpg" alt="Black and white family portrait in profile" loading="lazy"></figure>
+    <figure class="fig"><img src="images/dsc00451.jpg" alt="Mother and daughter maternity portrait" loading="lazy"></figure>
+    <figure class="fig"><img src="images/dsc04282.jpg" alt="Dancer on a violet backdrop" loading="lazy"></figure>
+    <figure class="fig"><img src="images/dsc04563.jpg" alt="Boy in a suit for his First Communion" loading="lazy"></figure>
+    <figure class="fig"><img src="images/dsc06973.jpg" alt="Expecting couple in a meadow" loading="lazy"></figure>
+    <figure class="fig"><img src="images/dsc02509.jpg" alt="Vintage-styled portrait" loading="lazy"></figure>
+    <figure class="fig"><img src="images/dsc09180.jpg" alt="Young boxer celebrating" loading="lazy"></figure>
+    <figure class="fig"><img src="images/dsc04370.jpg" alt="Dancer in a backbend" loading="lazy"></figure>
+    <figure class="fig"><img src="images/dsc01550.jpg" alt="Girl in her Communion dress reading" loading="lazy"></figure>
+  </div>
+  <p class="rail-hint">Drag or scroll to explore →</p>
+</section>
+
+
+<!-- QUOTES -->
+<section class="quotes" id="kind-words">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="label">Kind words</span><h2>From the people <em>in front</em> of the lens.</h2></div>
+    </div>
+    <div class="q-grid">
+      <article class="q rv">
+        <blockquote>Every time I think he has captured my favourite photo of all time, and then I say the same thing at the next shoot. He makes the session fun and relaxed, which in turn makes the photos natural.</blockquote>
+        <footer><span>Emma Jupp</span><span>★★★★★</span></footer>
+      </article>
+      <article class="q rv d1">
+        <blockquote>He is so professional yet so friendly. He really makes it a fun environment, whether it's working with kids or with adults, and helps with ideas to make your photos the best they can be.</blockquote>
+        <footer><span>Sarah Connolly</span><span>★★★★★</span></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap c-grid">
+    <div class="rv">
+      <span class="label">Let's create something together</span>
+      <h2>Your story, <em>told beautifully.</em></h2>
+      <p class="intro">I'd love to hear what you're envisioning. A short description of the shoot you're looking for, and a bit about yourself, helps me get a feel for your style and story.</p>
+      <div class="c-info">
+        <div><small>Based in</small><span>Cork, Ireland</span></div>
+        <div><small>Instagram</small><a href="https://www.instagram.com/kevingagschphotography/">@kevingagschphotography</a></div>
+        <div><small>Facebook</small><a href="https://www.facebook.com/KevinGagschPhotography/">Kevin Gagsch Photography</a></div>
+      </div>
+    </div>
+    <form id="form" class="rv d1">
+      <div class="f-row">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      </div>
+      <div class="f-row">
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="type">Session</label>
+          <select id="type" name="type">
+            <option>Portrait</option><option>Generations / family</option><option>Dance</option><option>Maternity</option><option>First Communion</option><option>Something else</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="msg">Tell me about your idea</label><textarea id="msg" name="message" required></textarea></div>
+      <button class="pill" type="submit"><span class="dot"></span>Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span class="logo" role="img" aria-label="Kevin Gagsch"></span>
+    <nav><a href="portraits.html">Portraits</a><a href="dance.html">Dance</a><a href="maternity.html">Maternity</a><a href="first-communion.html">First Communion</a><a href="#generations">Generations</a><a href="end-of-year-shows/index.html">End of Year Shows</a><a href="#contact">Contact</a></nav>
+    <small>© 2026 Kevin Gagsch Photography · Cork, Ireland</small>
+  </div>
+</footer>
+
+<script>
+/* ===== Set your email address here: enquiries open in the visitor's mail app ===== */
+const CONTACT_EMAIL = "kevingagsch@me.com";
+
+// Top bar
+const bar=document.getElementById('top');
+const onS=()=>bar.classList.toggle('solid',scrollY>innerHeight*.5||innerWidth<=980);
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
+document.getElementById('menuBtn').onclick=()=>document.body.classList.toggle('open');
+document.querySelectorAll('.top nav a').forEach(a=>a.onclick=()=>document.body.classList.remove('open'));
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Session preview image (desktop)
+const prev=document.getElementById('sPrev'),rows=[...document.querySelectorAll('.s-row')];
+rows.forEach(r=>{const i=new Image();i.src=r.dataset.img});
+function setPrev(r){if(r.classList.contains('active'))return;rows.forEach(x=>x.classList.remove('active'));r.classList.add('active');
+  prev.classList.add('fade');setTimeout(()=>{prev.src=r.dataset.img;prev.style.objectPosition=r.dataset.pos||'center';prev.classList.remove('fade')},250)}
+rows.forEach(r=>r.addEventListener('mouseenter',()=>setPrev(r)));
+rows[0].classList.add('active');
+
+// Drag to scroll the work rail
+const rail=document.getElementById('rail');let down=false,sx=0,sl=0;
+let moved=0;
+rail.addEventListener('mousedown',e=>{down=true;moved=0;sx=e.pageX;sl=rail.scrollLeft;rail.classList.add('drag')});
+rail.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
+addEventListener('mouseup',()=>{down=false;rail.classList.remove('drag')});
+rail.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();moved=Math.abs(e.pageX-sx);rail.scrollLeft=sl-(e.pageX-sx)*1.4});
+
+// Preselect session type in the form (from ?session=... or a data-session link)
+const sel=document.getElementById('type');
+const pick=v=>{const o=[...sel.options].find(o=>o.text===v||o.text.startsWith(v));if(o)sel.value=o.text};
+const q=new URLSearchParams(location.search).get('session');if(q)pick(q);
+document.querySelectorAll('[data-session]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.session)));
+
+// Contact form → email
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  const body=`Name: ${f.name.value}\nEmail: ${f.email.value}\nPhone: ${f.phone.value}\nSession: ${f.type.value}\n\n${f.message.value}`;
+  location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Session enquiry: '+f.type.value)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>

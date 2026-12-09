@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maternity · Kevin Gagsch Photography</title>
+<meta name="description" content="Maternity photography in Cork, Ireland by Kevin Gagsch. A gentle, joyful celebration of the little one on the way, outdoors in the soft light or in the studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f2ec;--paper-2:#ede6dc;--ink:#1a1a1a;--ink-soft:#4a4744;--muted:#8a837a;--line:#d9d0c3;--clay:#a8876a;--night:#121212;
+  --serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--g:clamp(16px,4.5vw,64px);--ease:cubic-bezier(.22,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.logo{display:block;background:currentColor;-webkit-mask:url(images/logo.png) center/contain no-repeat;mask:url(images/logo.png) center/contain no-repeat}
+.label{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--clay)}
+h1,h2{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+em{font-style:italic;color:var(--clay)}
+.pill{display:inline-flex;align-items:center;gap:.8rem;background:var(--ink);color:var(--paper);padding:1.1rem 1.9rem;border-radius:100px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:background .4s,transform .4s var(--ease)}
+.pill:hover{background:var(--clay);transform:translateY(-2px)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--clay)}
+.pill:hover .dot{background:var(--paper)}
+
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:10px var(--g);background:rgba(246,242,236,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.top .logo{width:84px;height:56px;color:var(--ink)}
+.top nav{display:flex;gap:2rem;align-items:center}
+.top nav a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--ink-soft)}
+.top nav a:hover{color:var(--ink)}
+.top nav .pill{color:var(--paper);padding:.8rem 1.4rem}
+
+.intro{padding:clamp(56px,8vw,110px) var(--g) clamp(40px,5vw,64px);max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end}
+.back{display:inline-flex;gap:.6rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--muted);margin-bottom:2rem}
+.back:hover{color:var(--ink)}
+.intro .label{display:block;margin-bottom:1.2rem}
+.intro h1{font-size:clamp(3rem,7vw,6rem)}
+.intro p{color:var(--ink-soft);max-width:44ch;justify-self:end;font-size:1.05rem}
+
+.grid{columns:3 320px;column-gap:14px;column-fill:balance;padding:0 var(--g);max-width:1500px;margin:0 auto}
+/* padding instead of margin: Safari otherwise pushes the top of a column down */
+.tile{display:block;padding-bottom:14px;break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;cursor:zoom-in}
+.tile .frame{display:block;overflow:hidden;border-radius:3px;background:var(--paper-2)}
+.tile img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease),opacity .8s}
+.tile:hover img{transform:scale(1.03)}
+/* Justified rows (set up by the script below; CSS columns are the fallback without JavaScript) */
+.grid.js{columns:auto;display:flex;flex-wrap:wrap;gap:14px}
+.grid.js .tile{padding:0;flex:none}
+.grid.js .frame{width:100%;height:100%}
+.grid.js img{width:100%;height:100%;object-fit:cover}
+
+.cta{text-align:center;padding:clamp(80px,10vw,140px) var(--g)}
+.cta h2{font-size:clamp(2.2rem,4.6vw,4rem);max-width:16ch;margin:1.2rem auto 1.4rem}
+.cta p{color:var(--ink-soft);max-width:46ch;margin:0 auto 2.4rem}
+
+.more{background:var(--paper-2);padding:clamp(64px,8vw,110px) var(--g)}
+.more-in{max-width:1360px;margin:0 auto}
+.more .label{display:block;margin-bottom:2rem}
+.others{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px)}
+.other{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:4/5;color:var(--paper)}
+.other img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.other::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.6))}
+.other span{position:absolute;z-index:2;left:22px;bottom:18px;font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,2.2rem)}
+.other:hover img{transform:scale(1.05)}
+
+.foot{background:var(--night);color:#8f877d;padding:40px var(--g)}
+.foot-inner{max-width:1360px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.foot .logo{width:120px;height:76px;color:var(--paper)}
+.foot nav{display:flex;gap:1.8rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.foot nav a:hover{color:var(--paper)}
+.foot small{font-size:.75rem}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(14,14,14,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:min(92vw,1400px);max-height:86vh;object-fit:contain;border-radius:2px;transition:opacity .25s}
+.lb button{position:absolute;background:none;border:0;color:var(--paper);cursor:pointer;font:inherit;opacity:.75;transition:opacity .3s}
+.lb button:hover{opacity:1}
+.lb .x{top:18px;right:22px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;padding:10px}
+.lb .prev,.lb .next{top:50%;transform:translateY(-50%);font-size:2rem;padding:20px;font-family:var(--serif)}
+.lb .prev{left:8px}.lb .next{right:8px}
+.lb .count{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#8f877d;font-size:.72rem;letter-spacing:.24em}
+
+@media (max-width:760px){
+  .top nav a:not(.pill){display:none}
+  .intro{grid-template-columns:1fr}
+  .intro p{justify-self:start}
+  .grid{columns:2;column-gap:8px}
+  .tile{padding-bottom:8px}
+  .grid.js{gap:8px}
+  .others{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .other span{left:10px;bottom:8px;font-size:1rem}
+  .lb .prev,.lb .next{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="index.html" aria-label="Kevin Gagsch Photography, home"><span class="logo"></span></a>
+  <nav>
+    <a href="index.html#sessions">Sessions</a>
+    <a href="index.html#generations">Generations</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html?session=Maternity#contact" class="pill"><span class="dot"></span>Book a session</a>
+  </nav>
+</header>
+
+<section class="intro">
+  <div>
+    <a href="index.html#sessions" class="back">← All sessions</a>
+    <span class="label">Portfolio · 10 photographs</span>
+    <h1>Maternity</h1>
+  </div>
+  <p>A gentle, joyful celebration of the little one on the way, outdoors in the soft light or in the studio.</p>
+</section>
+
+<section class="grid" id="grid">
+      <a class="tile" href="images/maternity/01.jpg" data-i="0"><span class="frame"><img src="images/maternity/01.jpg" width="1500" height="1000" alt="Maternity photography by Kevin Gagsch, image 1" loading="eager"></span></a>
+      <a class="tile" href="images/maternity/02.jpg" data-i="1"><span class="frame"><img src="images/maternity/02.jpg" width="1500" height="2250" alt="Maternity photography by Kevin Gagsch, image 2" loading="eager"></span></a>
+      <a class="tile" href="images/maternity/03.jpg" data-i="2"><span class="frame"><img src="images/maternity/03.jpg" width="1500" height="2250" alt="Maternity photography by Kevin Gagsch, image 3" loading="eager"></span></a>
+      <a class="tile" href="images/maternity/04.jpg" data-i="3"><span class="frame"><img src="images/maternity/04.jpg" width="1500" height="2250" alt="Maternity photography by Kevin Gagsch, image 4" loading="eager"></span></a>
+      <a class="tile" href="images/maternity/05.jpg" data-i="4"><span class="frame"><img src="images/maternity/05.jpg" width="1500" height="2250" alt="Maternity photography by Kevin Gagsch, image 5" loading="eager"></span></a>
+      <a class="tile" href="images/maternity/06.jpg" data-i="5"><span class="frame"><img src="images/maternity/06.jpg" width="1500" height="1000" alt="Maternity photography by Kevin Gagsch, image 6" loading="eager"></span></a>
+      <a class="tile" href="images/maternity/07.jpg" data-i="6"><span class="frame"><img src="images/maternity/07.jpg" width="1500" height="2250" alt="Maternity photography by Kevin Gagsch, image 7" loading="lazy"></span></a>
+      <a class="tile" href="images/maternity/08.jpg" data-i="7"><span class="frame"><img src="images/maternity/08.jpg" width="1500" height="2250" alt="Maternity photography by Kevin Gagsch, image 8" loading="lazy"></span></a>
+      <a class="tile" href="images/maternity/09.jpg" data-i="8"><span class="frame"><img src="images/maternity/09.jpg" width="1500" height="1000" alt="Maternity photography by Kevin Gagsch, image 9" loading="lazy"></span></a>
+      <a class="tile" href="images/maternity/10.jpg" data-i="9"><span class="frame"><img src="images/maternity/10.jpg" width="1500" height="1000" alt="Maternity photography by Kevin Gagsch, image 10" loading="lazy"></span></a>
+</section>
+
+<section class="cta">
+  <span class="label">Like what you see?</span>
+  <h2>Let's plan your <em>Maternity</em> session.</h2>
+  <p>Tell me a little about what you have in mind and I'll come back to you with ideas and availability.</p>
+  <a href="index.html?session=Maternity#contact" class="pill"><span class="dot"></span>Get in touch</a>
+</section>
+
+<section class="more">
+  <div class="more-in">
+    <span class="label">More work</span>
+    <div class="others">
+      <a href="portraits.html" class="other"><img src="images/portraits/10.jpg" alt="" loading="lazy"><span>Portraits</span></a>
+      <a href="dance.html" class="other"><img src="images/dance/05.jpg" alt="" loading="lazy"><span>Dance</span></a>
+      <a href="first-communion.html" class="other"><img src="images/first-communion/13.jpg" alt="" loading="lazy"><span>First Communion</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span class="logo" role="img" aria-label="Kevin Gagsch"></span>
+    <nav><a href="index.html#sessions">Sessions</a><a href="index.html#generations">Generations</a><a href="index.html#about">About</a><a href="end-of-year-shows/index.html">End of Year Shows</a><a href="index.html#contact">Contact</a></nav>
+    <small>© 2026 Kevin Gagsch Photography · Cork, Ireland</small>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX">Close ✕</button>
+  <button class="prev" id="lbP" aria-label="Previous photo">←</button>
+  <button class="next" id="lbN" aria-label="Next photo">→</button>
+  <span class="count" id="lbC"></span>
+</div>
+
+<script>
+// Justified rows: photos keep their order and full frame; each row is sized so it fills the width exactly
+const grid=document.getElementById('grid'),allTiles=[...grid.querySelectorAll('.tile')];
+const ratios=allTiles.map(t=>{const im=t.querySelector('img');return im.getAttribute('width')/im.getAttribute('height')});
+let lastW=0;
+function layout(){
+  const W=grid.clientWidth-parseFloat(getComputedStyle(grid).paddingLeft)-parseFloat(getComputedStyle(grid).paddingRight);
+  if(Math.abs(W-lastW)<2)return;lastW=W;
+  const gap=innerWidth<=760?8:14, H=innerWidth<=760?230:Math.max(320,Math.min(520,W*.34)), n=ratios.length;
+  // best split into rows: every row height as close as possible to H (dynamic programming)
+  const best=new Array(n+1).fill(Infinity),cut=new Array(n+1).fill(0);best[0]=0;
+  for(let j=1;j<=n;j++){let sum=0;for(let i=j-1;i>=0&&j-i<=5;i--){sum+=ratios[i];const h=(W-gap*(j-i-1))/sum;const c=best[i]+Math.pow((h-H)/H,2)*(h>H*1.7?50:1);if(c<best[j]){best[j]=c;cut[j]=i}}}
+  const rows=[];for(let j=n;j>0;j=cut[j])rows.unshift([cut[j],j]);
+  grid.classList.add('js');
+  rows.forEach(([i,j])=>{let sum=0;for(let k=i;k<j;k++)sum+=ratios[k];const avail=W-gap*(j-i-1),h=avail/sum;let used=0;
+    for(let k=i;k<j;k++){const w=k===j-1?avail-used:Math.floor(ratios[k]*h);used+=w;allTiles[k].style.width=w+'px';allTiles[k].style.height=Math.round(h)+'px'}});
+}
+layout();addEventListener('resize',layout);
+
+const tiles=[...allTiles],lb=document.getElementById('lb'),im=document.getElementById('lbImg'),cnt=document.getElementById('lbC');let i=0;
+function show(n){i=(n+tiles.length)%tiles.length;im.style.opacity=0;const src=tiles[i].getAttribute('href');const pre=new Image();pre.onload=()=>{im.src=src;im.alt=tiles[i].querySelector('img').alt;im.style.opacity=1};pre.src=src;cnt.textContent=(i+1)+' / '+tiles.length}
+function open(n){show(n);lb.classList.add('open');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('open');document.body.style.overflow=''}
+tiles.forEach((t,n)=>t.addEventListener('click',e=>{e.preventDefault();open(n)}));
+document.getElementById('lbX').onclick=close;
+document.getElementById('lbP').onclick=e=>{e.stopPropagation();show(i-1)};
+document.getElementById('lbN').onclick=e=>{e.stopPropagation();show(i+1)};
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+let sx=null;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));else if(e.target===lb||e.target===im)close();sx=null});
+</script>
+</body>
+</html>

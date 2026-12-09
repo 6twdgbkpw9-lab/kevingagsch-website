@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End of Year Shows · Kevin Gagsch Photography</title>
+<meta name="description" content="Photo galleries from dance and gymnastics end of year shows in Cork, photographed by Kevin Gagsch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f2ec;--paper-2:#ede6dc;--ink:#1a1a1a;--ink-soft:#4a4744;--muted:#8a837a;--line:#d9d0c3;--clay:#a8876a;--night:#121212;
+  --serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--g:clamp(16px,4.5vw,64px);--ease:cubic-bezier(.22,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.logo{display:block;background:currentColor;-webkit-mask:url(../images/logo.png) center/contain no-repeat;mask:url(../images/logo.png) center/contain no-repeat}
+.label{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--clay)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+em{font-style:italic;color:var(--clay)}
+.pill{display:inline-flex;align-items:center;gap:.8rem;background:var(--ink);color:var(--paper);padding:1.1rem 1.9rem;border-radius:100px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:background .4s,transform .4s var(--ease)}
+.pill:hover{background:var(--clay);transform:translateY(-2px)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--clay)}
+.pill:hover .dot{background:var(--paper)}
+
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:10px var(--g);background:rgba(246,242,236,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.top .logo{width:84px;height:56px;color:var(--ink)}
+.top nav{display:flex;gap:2rem;align-items:center}
+.top nav a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--ink-soft)}
+.top nav a:hover{color:var(--ink)}
+.top nav .pill{color:var(--paper);padding:.8rem 1.4rem}
+
+.intro{padding:clamp(56px,8vw,110px) var(--g) clamp(40px,5vw,64px);max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end}
+.back{display:inline-flex;gap:.6rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--muted);margin-bottom:2rem}
+.back:hover{color:var(--ink)}
+.intro .label{display:block;margin-bottom:1.2rem}
+.intro h1{font-size:clamp(3rem,7vw,6rem)}
+.intro-text{justify-self:end;max-width:44ch}
+.intro-text p{color:var(--ink-soft);font-size:1.05rem}
+.note{display:flex;gap:.8rem;align-items:flex-start;margin-top:1.4rem;padding:1rem 1.2rem;background:var(--paper-2);border-radius:4px;font-size:.9rem;color:var(--ink-soft)}
+.note svg{flex:none;width:16px;height:16px;margin-top:4px;stroke:var(--clay)}
+
+.year{max-width:1360px;margin:0 auto;padding:0 var(--g) clamp(56px,7vw,96px)}
+.year h2{font-size:clamp(2rem,3.4vw,3rem);display:flex;align-items:baseline;gap:1.2rem;margin-bottom:1.6rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.year h2 small{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.shows{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.show{display:block}
+.show .img{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:3/2;background:var(--paper-2)}
+.show img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.show:hover img{transform:scale(1.04)}
+.show .lock{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(18,18,18,.55);backdrop-filter:blur(6px);display:grid;place-items:center}
+.show .lock svg{width:14px;height:14px;stroke:#fff}
+.show .meta{padding:1rem 0 0;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.show time{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.show h3{font-size:clamp(1.25rem,1.6vw,1.5rem);margin-top:.3rem}
+.show h3 span{display:block;font-family:var(--sans);font-size:.82rem;letter-spacing:.02em;color:var(--ink-soft);margin-top:.3rem}
+.show .go{flex:none;margin-top:1.4rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--clay);white-space:nowrap;transition:transform .4s var(--ease)}
+.show:hover .go{transform:translateX(4px)}
+
+.cta{background:var(--night);color:var(--paper);text-align:center;padding:clamp(80px,10vw,130px) var(--g)}
+.cta h2{font-size:clamp(2.2rem,4.6vw,3.8rem);max-width:18ch;margin:1.2rem auto 1.4rem}
+.cta p{color:#bdb5aa;max-width:48ch;margin:0 auto 2.4rem}
+.cta .pill{background:var(--paper);color:var(--ink)}
+.cta .pill:hover{background:var(--clay);color:var(--paper)}
+
+.foot{background:var(--night);color:#8f877d;padding:0 var(--g) 36px}
+.foot-inner{max-width:1360px;margin:0 auto;border-top:1px solid #2a2826;padding-top:40px;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.foot .logo{width:120px;height:76px;color:var(--paper)}
+.foot nav{display:flex;gap:1.8rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;flex-wrap:wrap}
+.foot nav a:hover{color:var(--paper)}
+.foot small{font-size:.75rem}
+
+@media (max-width:980px){.shows{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .top nav a:not(.pill){display:none}
+  .intro{grid-template-columns:1fr}
+  .intro-text{justify-self:start}
+  .shows{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../index.html" aria-label="Kevin Gagsch Photography, home"><span class="logo"></span></a>
+  <nav>
+    <a href="../index.html#sessions">Sessions</a>
+    <a href="../index.html#generations">Generations</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact" class="pill"><span class="dot"></span>Book a session</a>
+  </nav>
+</header>
+
+<section class="intro">
+  <div>
+    <a href="../index.html" class="back">← Home</a>
+    <span class="label">Galleries for dancers &amp; families</span>
+    <h1>End of Year <em>Shows</em></h1>
+  </div>
+  <div class="intro-text">
+    <p>All the magic from the stage, in one place. Find your school or club below and open the gallery to see your photos.</p>
+    <div class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span>Galleries are private. Use the password you received from your school or club.</span>
+    </div>
+  </div>
+</section>
+
+<!-- To add a new show: copy one <a class="show"> block, change the link, image, date and name. -->
+<section class="year">
+  <h2>2026 <small>5 shows</small></h2>
+  <div class="shows">
+    <a class="show" href="https://kevingagschphotography.pixieset.com/cobhgymnastics">
+      <div class="img"><img src="../images/shows/01.jpg" alt="Cobh Gymnastics group photo" loading="eager"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+      <div class="meta"><div><time>4th July 2026</time><h3>Cobh Gymnastics</h3></div><span class="go">View gallery →</span></div>
+    </a>
+    <a class="show" href="https://kevingagschphotography.pixieset.com/connollydancestudio-1">
+      <div class="img"><img src="../images/shows/02.jpg" alt="Connolly Dance Studio on stage" loading="eager"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+      <div class="meta"><div><time>13th June 2026</time><h3>Connolly Dance Studio</h3></div><span class="go">View gallery →</span></div>
+    </a>
+    <a class="show" href="https://kevingagschphotography.pixieset.com/billiejeanrhythmdancecompany">
+      <div class="img"><img src="../images/shows/03.jpg" alt="Billie-Jean Rhythm Dance Company on stage" loading="eager"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+      <div class="meta"><div><time>11th June 2026</time><h3>Billie-Jean <span>Rhythm Dance Company</span></h3></div><span class="go">View gallery →</span></div>
+    </a>
+    <a class="show" href="https://kevingagschphotography.pixieset.com/eljacademyofdance-1">
+      <div class="img"><img src="../images/shows/04.jpg" alt="ELJ Academy of Dance on stage" loading="lazy"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+      <div class="meta"><div><time>1st June 2026</time><h3>ELJ <span>Academy of Dance</span></h3></div><span class="go">View gallery →</span></div>
+    </a>
+    <a class="show" href="https://kevingagschphotography.pixieset.com/hamiltonacrodanceendofyear2026">
+      <div class="img"><img src="../images/shows/05.jpg" alt="Hamilton Acro Dance on stage" loading="lazy"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+      <div class="meta"><div><time>26th April 2026</time><h3>Hamilton Acro Dance</h3></div><span class="go">View gallery →</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="year">
+  <h2>2025 <small>4 shows</small></h2>
+  <div class="shows">
+    <a class="show" href="https://kevingagschphotography.pixieset.com/eljacademyofdance2025">
+      <div class="img"><img src="../images/shows/06.jpg" alt="ELJ Academy of Dance 2025" loading="lazy"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+      <div class="meta"><div><time>2nd June 2025</time><h3>ELJ <span>Academy of Dance</span></h3></div><span class="go">View gallery →</span></div>
+    </a>
+    <a class="show" href="https://kevingagschphotography.pixieset.com/connollydancestudio">
+      <div class="img"><img src="../images/shows/07.jpg" alt="Connolly Dance Studio 2025" loading="lazy"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+      <div class="meta"><div><time>3rd June 2025</time><h3>Connolly Dance Studio</h3></div><span class="go">View gallery →</span></div>
+    </a>
+    <a class="show" href="https://kevingagschphotography.pixieset.com/sineadsheppardsschoolofperformingartsevening">
+      <div class="img"><img src="../images/shows/08.jpg" alt="Sinead Sheppard's School of Performing Arts, evening show" loading="lazy"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+      <div class="meta"><div><time>3rd May 2025</time><h3>Sinead Sheppard's <span>School of Performing Arts · Evening</span></h3></div><span class="go">View gallery →</span></div>
+    </a>
+    <a class="show" href="https://kevingagschphotography.pixieset.com/sineadsheppardsschoolofperformingartsafternoon">
+      <div class="img"><img src="../images/shows/09.jpg" alt="Sinead Sheppard's School of Performing Arts, afternoon show" loading="lazy"><span class="lock" aria-label="Password protected"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+      <div class="meta"><div><time>3rd May 2025</time><h3>Sinead Sheppard's <span>School of Performing Arts · Afternoon</span></h3></div><span class="go">View gallery →</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="cta">
+  <span class="label">For dance schools &amp; clubs</span>
+  <h2>Planning your next <em>show?</em></h2>
+  <p>I'd love to capture it. Get in touch and we'll talk through dates, the venue and how families receive their photos.</p>
+  <a href="../index.html?session=Something%20else#contact" class="pill"><span class="dot"></span>Get in touch</a>
+</section>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span class="logo" role="img" aria-label="Kevin Gagsch"></span>
+    <nav><a href="../portraits.html">Portraits</a><a href="../dance.html">Dance</a><a href="../maternity.html">Maternity</a><a href="../first-communion.html">First Communion</a><a href="../index.html#contact">Contact</a></nav>
+    <small>© 2026 Kevin Gagsch Photography · Cork, Ireland</small>
+  </div>
+</footer>
+</body>
+</html>
